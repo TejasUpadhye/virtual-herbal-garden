@@ -1,187 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Herbal Garden</title>
+    <title>AYUSH - Virtual Herbal Garden</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/loaders/GLTFLoader.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
 </head>
+
 <body>
-    <header>
-        <h1>Virtual Herbal Garden</h1>
-        <nav>
-            <a href="#plants">Explore Plants</a>
-            <a href="#search">Search & Filter</a>
-        </nav>
+    <header class="ashoka-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>AYUSH</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="templates/predict.html" class="nav-link">Identify Plant</a>
+                <a href="https://gamedevsg.github.io/Ar/" class="nav-link">AR</a>
+                <a href="my-garden.html" class="nav-link">My Garden</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <div class="dashboard-btn">DASHBOARD</div>
+            </nav>
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main>
-        <section id="intro">
-            <h2>Welcome to the Virtual Herbal Garden</h2>
-            <p>The AYUSH sector relies heavily on medicinal plants and herbs, which form the backbone of traditional healing practices. Our Virtual Herbal Garden allows you to explore these plants from the comfort of your home.</p>
-        </section>
-
-        <section id="plants">
-            <h2>Interactive 3D Models</h2>
-            <div id="tulsi" class="model-container">
-                <!-- Tulsi -->
-                <model-viewer src="models/tulsi.glb" alt="Tulsi" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Tulsi (Ocimum sanctum)</h3>
-                    <p><strong>Common Names:</strong> Holy Basil, Sacred Basil</p>
-                    <p><strong>Habitat:</strong> Native to India, commonly found in gardens.</p>
-                    <p><strong>Medicinal Uses:</strong> Known for its anti-inflammatory, anti-viral, and antioxidant properties.</p>
-                    <p><strong>Cultivation:</strong> Prefers warm climates and well-drained soil. Grows well in pots or garden beds.</p>
-                    <img src="images/Tulsi.jpg" alt="Tulsi Plant">
-                    <br>
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4296439/" class="learn-more">Learn More</a>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>AYUSH Plants</h1>
+                    <p>AYUSH (Ayurveda, Yoga & Naturopathy, Unani, Siddha, and Homeopathy) represents India's
+                        traditional medicine systems. Our digital platform showcases medicinal plants used across these
+                        systems, combining ancient wisdom with modern technology to preserve and promote traditional
+                        herbal knowledge for healthcare and wellness.</p>
+                    <button class="explore-btn">EXPLORE MORE</button>
+                    <!-- <div class="hero-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                    </div> -->
                 </div>
-            </div>
-
-            <div id="ashwagandha" class="model-container">
-                <!-- Ashwagandha -->
-                <model-viewer src="models/Ahwagandha.glb" alt="Ashwagandha" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Ashwagandha (Withania somnifera)</h3>
-                    <p><strong>Common Names:</strong> Indian Ginseng, Winter Cherry</p>
-                    <p><strong>Habitat:</strong> Native to India, grows well in arid regions.</p>
-                    <p><strong>Medicinal Uses:</strong> Adaptogen, helps reduce stress and anxiety, boosts immunity.</p>
-                    <p><strong>Cultivation:</strong> Prefers dry, well-drained soil and full sunlight.</p>
-                    <img src="images/Ashwagandha.jpeg" alt="Ashwagandha Plant">
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3573577/" class="learn-more">Learn More</a>
-                </div>
-            </div>
-
-            <div id="turmeric" class="model-container">
-                <!-- Turmeric -->
-                <model-viewer src="models/Turmeric.glb" alt="Turmeric" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Turmeric (Curcuma longa)</h3>
-                    <p><strong>Common Names:</strong> Haldi, Indian Saffron</p>
-                    <p><strong>Habitat:</strong> Native to Southeast Asia, requires a warm, humid climate.</p>
-                    <p><strong>Medicinal Uses:</strong> Anti-inflammatory, antioxidant, used in digestive health.</p>
-                    <p><strong>Cultivation:</strong> Grows in rich, well-drained soil with ample rainfall.</p>
-                    <img src="images/turmeric.jpg" alt="Turmeric Plant">
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5664031/" class="learn-more">Learn More</a>
-                </div>
-            </div>
-
-            <div id="cinnamon" class="model-container">
-                <!-- Cinnamon -->
-                <model-viewer src="models/Cinnamon.glb" alt="Cinnamon" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Cinnamon (Cinnamomum verum)</h3>
-                    <p><strong>Common Names:</strong> Ceylon Cinnamon, True Cinnamon</p>
-                    <p><strong>Habitat:</strong> Native to Sri Lanka, thrives in tropical climates.</p>
-                    <p><strong>Medicinal Uses:</strong> Helps regulate blood sugar levels, has anti-inflammatory properties.</p>
-                    <p><strong>Cultivation:</strong> Prefers warm, humid environments with well-drained soil.</p>
-                    <img src="images/cinnamon.jpeg" alt="Cinnamon Plant">
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4003790/" class="learn-more">Learn More</a>
-                </div>
-            </div>
-
-            <div id="cardamom" class="model-container">
-                <!-- Cardamom -->
-                <model-viewer src="models/Cardamom.glb" alt="Cardamom" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Cardamom (Elettaria cardamomum)</h3>
-                    <p><strong>Common Names:</strong> True Cardamom</p>
-                    <p><strong>Habitat:</strong> Native to India, grows in tropical and subtropical climates.</p>
-                    <p><strong>Medicinal Uses:</strong> Supports digestive health, has antimicrobial properties.</p>
-                    <p><strong>Cultivation:</strong> Requires a moist, tropical climate and well-drained soil.</p>
-                    <img src="images/Cardamom.jpg" alt="Cardamom Plant">
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10346154/" class="learn-more">Learn More</a>
-                </div>
-            </div>
-
-            <div id="clove" class="model-container">
-                <!-- Clove -->
-                <model-viewer src="models/clove.glb" alt="Clove" auto-rotate camera-controls></model-viewer>
-                <div class="plant-info">
-                    <h3>Clove (Syzygium aromaticum)</h3>
-                    <p><strong>Common Names:</strong> Clove Buds</p>
-                    <p><strong>Habitat:</strong> Native to Indonesia, thrives in tropical climates.</p>
-                    <p><strong>Medicinal Uses:</strong> Used for pain relief, has antibacterial and antioxidant properties.</p>
-                    <p><strong>Cultivation:</strong> Prefers warm, humid conditions with rich, well-drained soil.</p>
-                    <img src="images/clove.jpg" alt="Clove Plant">
-                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3074903/" class="learn-more">Learn More</a>
+                <div class="hero-visual">
+                    <div class="plant-growing">
+                        <div class="soil-base"></div>
+                        <div class="plant-stem"></div>
+                        <div class="plant-leaves">
+                            <div class="leaf leaf-1"></div>
+                            <div class="leaf leaf-2"></div>
+                            <div class="leaf leaf-3"></div>
+                            <div class="leaf leaf-4"></div>
+                            <div class="leaf leaf-5"></div>
+                        </div>
+                        <div class="plant-pot"></div>
+                    </div>
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">🌿</div>
+                        <div class="floating-card card-2">🏔️</div>
+                        <div class="floating-card card-3">🌱</div>
+                        <div class="floating-card card-4">🍃</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="search">
-            <h2>Search & Filter Plants</h2>
-            <input type="text" id="search-input" placeholder="Search for plants...">
-            <button onclick="searchPlants()">Search</button>
-            <div id="search-results"></div>
+        <!-- Plant Cards Gallery -->
+        <section class="plants-gallery">
+            <div class="gallery-container">
+                <div class="plant-card" data-plant="tulsi">
+                    <!-- <div class="card-image">
+                        <img src="images/Tulsi.jpg" alt="Tulsi">
+                    </div> -->
+                    <div class="card-image">
+                        <model-viewer src="models/tulsi.glb" alt="Ashwagandha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Tulsi (Holy Basil)</h3>
+                        <p>Sacred in Ayurveda, Tulsi is known as the "Queen of Herbs" with powerful adaptogenic and
+                            immune-boosting properties used across all AYUSH systems.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('tulsi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="ashwagandha">
+                    <div class="card-image">
+                        <model-viewer src="models/Ahwagandha.glb" alt="Ashwagandha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Ashwagandha</h3>
+                        <p>Known as "Indian Winter Cherry" in Ayurveda and Unani systems, this powerful adaptogen helps
+                            combat stress and enhances vitality.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('ashwagandha')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="turmeric">
+                    <div class="card-image">
+                        <model-viewer src="models/Turmeric.glb" alt="Turmeric" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Turmeric (Haldi)</h3>
+                        <p>A golden herb revered in Ayurveda and Siddha systems for its anti-inflammatory and healing
+                            properties, used extensively in AYUSH formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('turmeric')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="cinnamon">
+                    <div class="card-image">
+                        <model-viewer src="models/Cinnamon.glb" alt="Cinnamon" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cinnamon (Dalchini)</h3>
+                        <p>Used in Ayurveda and Unani systems for diabetes management and digestive health, this
+                            aromatic bark is a key AYUSH medicinal plant.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('cinnamon')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="cardamom">
+                    <div class="card-image">
+                        <model-viewer src="models/Cardamom.glb" alt="Cardamom" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cardamom (Elaichi)</h3>
+                        <p>The "Queen of Spices" in Ayurveda and Siddha medicine, valued for digestive health and
+                            respiratory wellness in AYUSH treatments.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('cardamom')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="clove">
+                    <div class="card-image">
+                        <model-viewer src="models/clove.glb" alt="Clove" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Clove (Laung)</h3>
+                        <p>Extensively used in Ayurveda, Unani, and Siddha systems for dental care, pain relief, and
+                            respiratory health in traditional AYUSH formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('clove')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="faq-container">
+                <div class="faq-content">
+                    <h2>General FAQs</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What is the AYUSH Virtual Herbal Garden?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>The AYUSH Virtual Herbal Garden is a digital knowledge platform designed to:</p>
+                                <ul>
+                                    <li>Showcase authentic medicinal plants used in Ayurveda, Yoga & Naturopathy, Unani,
+                                        Siddha, and Homeopathy systems.</li>
+                                    <li>Provide interactive 3D models for better visualization of plant structures.</li>
+                                    <li>Bridge traditional wisdom with modern technology for education, research, and
+                                        public awareness.</li>
+                                    <li>Encourage sustainable cultivation and conservation of medicinal flora.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What AYUSH systems are covered in this platform?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>The platform comprehensively covers all five AYUSH systems:</p>
+                                <ul>
+                                    <li><strong>Ayurveda</strong> – Traditional Indian medicine focusing on body
+                                        constitution (doshas) and herbal formulations.</li>
+                                    <li><strong>Yoga & Naturopathy</strong> – Practices that integrate physical
+                                        postures, breathing, and natural therapies for holistic wellness.</li>
+                                    <li><strong>Unani</strong> – Greco-Arabic medicine emphasizing balance of humors and
+                                        herbal-mineral remedies.</li>
+                                    <li><strong>Siddha</strong> – Ancient Tamil system using herbs, minerals, and
+                                        lifestyle practices for prevention and cure.</li>
+                                    <li><strong>Homeopathy</strong> – German-origin system using highly diluted remedies
+                                        for natural stimulation of healing.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How are AYUSH plants different from regular medicinal plants?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>AYUSH plants hold a distinct status compared to general medicinal flora because:</p>
+                                <ul>
+                                    <li>They are <strong>documented in classical medical texts</strong> with centuries
+                                        of traditional usage.</li>
+                                    <li>Recognized officially by the <strong>Ministry of AYUSH, Government of
+                                            India</strong>.</li>
+                                    <li>Backed by <strong>pharmacopoeial standards</strong> for quality, safety, and
+                                        efficacy.</li>
+                                    <li>Integrated into <strong>formal healthcare systems</strong> including AYUSH
+                                        hospitals and wellness centers.</li>
+                                    <li>Validated through <strong>modern scientific research</strong> while retaining
+                                        cultural and traditional significance.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="faq-illustration">
+                    <div class="faq-image">
+                        <img src="UI_Images/faqImg.png" alt="Herbal Garden">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-us-section">
+            <h2>About Us</h2>
+            <div class="about-container">
+                <div class="about-sections-wrapper">
+                    <div class="team-members">
+                        <h3>Development Team</h3>
+                        <div class="team-carousel">
+                            <button class="team-nav prev-btn" onclick="changeTeamMember(-1); console.log('Team prev clicked');">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="member-display">
+                                <div class="member-card active" data-member="0">
+                                    <div class="member-info">
+                                        <h4>Shubham Gandhar</h4>
+                                        <p class="usn">USN: 1BY22CS173</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs173@bmsit.in">1by22cs173@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="1">
+                                    <div class="member-info">
+                                        <h4>Upadhye Tejas Sachindeo</h4>
+                                        <p class="usn">USN: 1BY22CS187</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs187@bmsit.in">1by22cs187@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="2">
+                                    <div class="member-info">
+                                        <h4>Vivek Pradhan</h4>
+                                        <p class="usn">USN: 1BY22CS203</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs203@bmsit.in">1by22cs203@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="3">
+                                    <div class="member-info">
+                                        <h4>Yeddula Nandan Reddy</h4>
+                                        <p class="usn">USN: 1BY22CS207</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs207@bmsit.in">1by22cs207@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="team-nav next-btn" onclick="changeTeamMember(1); console.log('Team next clicked');">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="team-indicators">
+                            <span class="indicator active" onclick="showTeamMember(0)"></span>
+                            <span class="indicator" onclick="showTeamMember(1)"></span>
+                            <span class="indicator" onclick="showTeamMember(2)"></span>
+                            <span class="indicator" onclick="showTeamMember(3)"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-section">
+                        <h3>Faculty & Mentors</h3>
+                        <div class="faculty-carousel">
+                            <button class="faculty-nav prev-btn" onclick="changeFacultyMember(-1); console.log('Faculty prev clicked');">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="faculty-display">
+                                <div class="faculty-card active" data-faculty="0">
+                                    <div class="faculty-info">
+                                        <h4>Dr. Aruna Kumari Ma'am</h4>
+                                        <p class="role">Major Project Guide</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faculty-card" data-faculty="1">
+                                    <div class="faculty-info">
+                                        <h4>Prof.Rajesh N V Sir</h4>
+                                        <p class="role">Project Coordinator</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faculty-card" data-faculty="2">
+                                    <div class="faculty-info">
+                                        <h4>Dr. Radhika Ma'am</h4>
+                                        <p class="role">Cluster Head</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="faculty-nav next-btn" onclick="changeFacultyMember(1); console.log('Faculty next clicked');">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="faculty-indicators">
+                            <span class="indicator active" onclick="showFacultyMember(0)"></span>
+                            <span class="indicator" onclick="showFacultyMember(1)"></span>
+                            <span class="indicator" onclick="showFacultyMember(2)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2>Discover the Future of AYUSH Medicine</h2>
+            <button class="signup-btn">EXPLORE AYUSH PLANTS</button>
         </section>
     </main>
 
-    <footer>
-        <p>
-            <a href="https://forms.gle/Gwo8JcMtH9HYHFid9" target="_blank" 
-               style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-align: center; text-decoration: none; border-radius: 5px; margin-right: 10px; transition: background-color 0.3s;"
-               onmouseover="this.style.backgroundColor='#45a049';" 
-               onmouseout="this.style.backgroundColor='#4CAF50';">Fill out the form to suggest a herbal plant to be added to the webpage</a>
-        
-            <a href="https://www.appsheet.com/start/e20af946-e7a9-47fe-b749-65c928fbea09" target="_blank" 
-               style="display: inline-block; padding: 10px 20px; background-color: #008CBA; color: white; text-align: center; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;"
-               onmouseover="this.style.backgroundColor='#66bb6a';" 
-               onmouseout="this.style.backgroundColor='#008CBA';">View suggested herbal plants</a>
-        </p>
-                
-        <p>&copy; 2024 Virtual Herbal Garden. All rights reserved.</p>
-        <p>Made by <a >Team Dev Discoverers</a></p>
-    </footer>
+    <!-- Chat Bubble -->
+    <div class="chat-bubble">
+        <div class="chat-icon ">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-container">
+            <div class="chat-header">
+                <span>AYUSH Assistant</span>
+                <span class="close-btn"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="chat-messages"></div>
+            <div class="chat-input-container">
+                <textarea class="chat-input" placeholder="Type your message..." rows="1"></textarea>
+                <button class="send-btn" title="Send message">Send</button>
+            </div>
+        </div>
+    </div>
 
-    <script>
-        // Example search functionality
-        function searchPlants() {
-            const input = document.getElementById('search-input').value.toLowerCase();
-            const resultsContainer = document.getElementById('search-results');
-            resultsContainer.innerHTML = ''; // Clear previous results
-            
-            // Example search logic (replace with actual plant data)
-            const plants = [
-                { id: 'tulsi', name: 'Tulsi' },
-                { id: 'ashwagandha', name: 'Ashwagandha' },
-                { id: 'turmeric', name: 'Turmeric' },
-                { id: 'cinnamon', name: 'Cinnamon' },
-                { id: 'cardamom', name: 'Cardamom' },
-                { id: 'clove', name: 'Clove' }
-                // Add more plants
-            ];
-
-            const results = plants.filter(plant => plant.name.toLowerCase().includes(input));
-            if (results.length > 0) {
-                results.forEach(result => {
-                    const plantSection = document.getElementById(result.id);
-                    if (plantSection) {
-                        resultsContainer.appendChild(createResultElement(result));
-                    }
-                });
-                resultsContainer.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                resultsContainer.innerHTML = '<p>No plants found.</p>';
-            }
-        }
-
-        function createResultElement(result) {
-            const resultElement = document.createElement('div');
-            resultElement.className = 'result';
-            resultElement.innerHTML = `<p>Found: <a href="#${result.id}" onclick="scrollToPlant('${result.id}')">${result.name}</a></p>`;
-            return resultElement;
-        }
-
-        function scrollToPlant(id) {
-            const element = document.getElementById(id);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-    </script>
+    <script src="mainScript.js"></script>
+    <script src="chatbot.js"></script>
 </body>
+
 </html>

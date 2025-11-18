@@ -1,0 +1,170 @@
+/* Google Font for a clean, natural feel */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* A subtle, "yellowish-green" gradient background */
+    background: linear-gradient(135deg, #294806 0%, #96c21d 100%);
+    color: #424242;
+    /* A softer, earthy dark grey for text */
+}
+
+.container {
+    background-color: #a4d035;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    /* Adds a nice thematic accent line */
+    border-top: 5px solid #689F38;
+    /* Earthy, "herbal" green */
+}
+
+h1 {
+    color: #33691E;
+    /* A darker, rich green for the main title */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 25px;
+    color: #5f6368;
+}
+
+/* Styling for the file input button */
+#fileInput {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+#fileInput::file-selector-button {
+    background-color: #F1F8E9;
+    border: 1px dashed #689F38;
+    color: #689F38;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    left: 203px;
+}
+
+#fileInput::file-selector-button:hover {
+    background-color: #689F38;
+    color: white;
+}
+
+/* --- The Button You Requested --- */
+#uploadBtn {
+    background-color: #689F38;
+    /* Primary herbal green */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: all 0.3s ease-out;
+    /* Smooth transition for hover */
+}
+
+/* --- Hover Effects --- */
+#uploadBtn:hover {
+    background-color: #558B2F;
+    /* Slightly darker green on hover */
+    transform: translateY(-2px);
+    /* A subtle "lift" */
+
+    /* * Here are your requested effects:
+         * 1. A subtle shadow for depth.
+         * 2. A "neon glow" using the theme's green.
+         */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15),
+        /* Subtle shadow */
+        0 0 20px rgba(104, 159, 56, 0.6);
+    /* Neon glow (in theme color) */
+}
+
+/* Themed loader */
+.loader {
+    border: 4px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 4px solid #689F38;
+    /* Changed from blue to green */
+    width: 30px;
+    height: 30px;
+    animation: spin 2s linear infinite;
+    margin: 20px auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#imagePreview {
+    max-width: 100%;
+    max-height: 250px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border: 2px solid #E8F5E9;
+    /* Softer, themed border */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: none;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 1.1rem;
+}
+
+#predictionText {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #0f9d58;
+    /* A bright, confident green for the result */
+}
+
+#confidenceText {
+    font-size: 1rem;
+    color: #5f6368;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px;
+    width: 80px;
+    border-radius: 25px;
+    background-color: #6b8e23;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-btn:hover {
+    background-color: #96b92d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}

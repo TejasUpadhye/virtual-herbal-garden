@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYUSH Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .quiz-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #263a27;
+            color: #f7f7e7;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            padding: 32px 24px;
+        }
+        .quiz-header {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #f7f7e7;
+        }
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+        .quiz-options label {
+            display: block;
+            margin-bottom: 8px;
+            background: #22311f;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .quiz-btn {
+            background: #f7f7e7;
+            color: #6bbf59;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 24px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .quiz-timer {
+            font-size: 1rem;
+            color: #b6e2a1;
+            margin-bottom: 16px;
+            text-align: right;
+        }
+        .quiz-result {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #b6e2a1;
+            margin-top: 24px;
+        }
+        @media (max-width: 700px) {
+            .quiz-container {
+                max-width: 98vw;
+                margin: 16px auto;
+                padding: 12px 4vw;
+            }
+            .quiz-header {
+                font-size: 1.3rem;
+            }
+            .quiz-question {
+                font-size: 1rem;
+            }
+            .quiz-options label {
+                font-size: 0.95rem;
+                padding: 6px 8px;
+            }
+            .quiz-btn {
+                padding: 8px 16px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="ashoka-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>AYUSH</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="garden.html" class="nav-link">Garden</a>
+                <a href="explore.html" class="nav-link">Explore</a>
+                <a href="my-garden.html" class="nav-link">My Garden</a>
+                <a href="quiz.html" class="nav-link active">Quiz</a>
+                <div class="dashboard-btn">DASHBOARD</div>
+            </nav>
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="quiz-container">
+        <div class="quiz-header">AYUSH Herbal Quiz</div>
+        <div class="quiz-timer" id="quiz-timer">Time left: 10:00</div>
+        <form id="quiz-form">
+            <div class="quiz-nav-bar">
+                <button type="button" id="prev-btn" class="quiz-btn" style="margin-right:10px;">Previous</button>
+                <span id="question-counter" style="font-weight:700;color:#b6e2a1;"></span>
+                <button type="button" id="next-btn" class="quiz-btn" style="margin-left:10px;">Next</button>
+            </div>
+            <div id="question-palette" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;"></div>
+            <div id="quiz-questions"></div>
+            <button type="submit" class="quiz-btn" id="submit-btn">Submit Quiz</button>
+        </form>
+        <div class="quiz-result" id="quiz-result"></div>
+    </div>
+    <script src="quizScript.js"></script>
+</body>
+</html>

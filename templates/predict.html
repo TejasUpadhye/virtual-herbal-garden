@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicinal Plant Identifier</title>
+    <link rel="stylesheet" href="predict.css">
+</head>
+<body>
+    <a class="back-btn" href="/index.html"><img src="/icons/back.svg" alt=""></a>
+    <div class="container">
+        <h1>Medicinal Plant Identifier</h1>
+        <p>Upload an image to identify the plant.</p>
+        
+        <form id="uploadForm">
+            <input type="file" name="file" id="fileInput" accept="image/*" required>
+            <br>
+            <button type="submit" id="uploadBtn">Predict</button>
+        </form>
+        
+        <div id="loader" class="loader"></div>
+        <img id="imagePreview" src="#" alt="Image Preview"/>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const resultDiv = document.getElementById('result');
+        const loader = document.getElementById('loader');
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+                resultDiv.innerHTML = ''; // Clear previous result
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            resultDiv.innerHTML = '';
+            loader.style.display = 'block'; // Show loader
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    resultDiv.innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p>Prediction: <span id="predictionText">${data.prediction}</span></p>
+                        <p id="confidenceText">Confidence: ${data.confidence}</p>
+                    `;
+                }
+
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">An error occurred: ${error.message}</p>`;
+            } finally {
+                loader.style.display = 'none'; // Hide loader
+            }
+        });
+    </script>
+</body>
+</html>
