@@ -3,78 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medicinal Plant Identifier</title>
-    <link rel="stylesheet" href="predict.css">
+    <title>Plant Identification Model</title>
+    <link rel="stylesheet" href="predict.css"> 
 </head>
 <body>
-    <a class="back-btn" href="/index.html"><img src="/icons/back.svg" alt=""></a>
-    <div class="container">
-        <h1>Medicinal Plant Identifier</h1>
-        <p>Upload an image to identify the plant.</p>
+    
+    <button class="home-btn" onclick="history.back()">
+        <span class="emoji">🏠</span> Home
+    </button>
+    
+    <div class="predict-container">
+        <h2>🌱 Identify Your Plant</h2>
         
-        <form id="uploadForm">
-            <input type="file" name="file" id="fileInput" accept="image/*" required>
-            <br>
-            <button type="submit" id="uploadBtn">Predict</button>
+        <form id="upload-form">
+            <label for="file-upload" class="upload-area">
+                <input type="file" id="file-upload" name="file" accept="image/*" required>
+                <p class="upload-text">Click or drag and drop an image of your plant here</p>
+            </label>
+            
+            <img id="image-preview" src="#" alt="Image Preview">
+
+            <button type="submit" id="predict-button" class="predict-btn" disabled>
+                Get Prediction
+            </button>
         </form>
-        
-        <div id="loader" class="loader"></div>
-        <img id="imagePreview" src="#" alt="Image Preview"/>
-        <div id="result"></div>
+
+        <div id="prediction-result" style="display: none;">
+            </div>
+
+        <p class="error-message" id="error-message" style="display: none;"></p>
     </div>
 
     <script>
-        const form = document.getElementById('uploadForm');
-        const fileInput = document.getElementById('fileInput');
-        const imagePreview = document.getElementById('imagePreview');
-        const resultDiv = document.getElementById('result');
-        const loader = document.getElementById('loader');
-
-        fileInput.addEventListener('change', () => {
-            const file = fileInput.files[0];
+        const form = document.getElementById('upload-form');
+        const fileInput = document.getElementById('file-upload');
+        const preview = document.getElementById('image-preview');
+        const predictBtn = document.getElementById('predict-button');
+        const resultDiv = document.getElementById('prediction-result');
+        const errorMsg = document.getElementById('error-message');
+        
+        // Image display and button activation logic
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    imagePreview.src = e.target.result;
-                    imagePreview.style.display = 'block';
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    predictBtn.disabled = false;
+                    resultDiv.style.display = 'none';
+                    errorMsg.style.display = 'none';
                 }
                 reader.readAsDataURL(file);
-                resultDiv.innerHTML = ''; // Clear previous result
+            } else {
+                preview.src = '#';
+                preview.style.display = 'none';
+                predictBtn.disabled = true;
             }
         });
-
-        form.addEventListener('submit', async (e) => {
+        
+        // API call logic
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            const formData = new FormData();
-            formData.append('file', fileInput.files[0]);
+            const file = fileInput.files[0];
+            if (!file) return;
 
-            resultDiv.innerHTML = '';
-            loader.style.display = 'block'; // Show loader
+            // Update UI state
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Analyzing...';
+            resultDiv.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('file', file); // Key must be 'file'
 
             try {
-                const response = await fetch('/predict', {
+                // API request to port 5000
+                const response = await fetch('http://localhost:5000/predict', {
                     method: 'POST',
-                    body: formData
+                    body: formData,
                 });
-                
+
                 const data = await response.json();
                 
-                if (data.error) {
-                    resultDiv.innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
-                } else {
+                if (response.ok) {
+                    // Success: Display the prediction
                     resultDiv.innerHTML = `
-                        <p>Prediction: <span id="predictionText">${data.prediction}</span></p>
-                        <p id="confidenceText">Confidence: ${data.confidence}</p>
+                        <h3>✅ Identification Complete</h3>
+                        <p><span class="result-label">Plant Name:</span> ${data.prediction || 'N/A'}</p>
+                        <p><span class="result-label">Confidence:</span> ${data.confidence || 'N/A'}</p>
+                        
                     `;
+                    resultDiv.style.display = 'block';
+                } else {
+                    // API error
+                    errorMsg.textContent = `Error: ${data.error || 'Could not get a prediction.'}`;
+                    errorMsg.style.display = 'block';
                 }
 
             } catch (error) {
-                resultDiv.innerHTML = `<p style="color: red;">An error occurred: ${error.message}</p>`;
+                // Network error
+                errorMsg.textContent = 'A network error occurred. Ensure the API is running on localhost:5000.';
+                errorMsg.style.display = 'block';
+                console.error('Fetch error:', error);
             } finally {
-                loader.style.display = 'none'; // Hide loader
+                // Reset button
+                predictBtn.textContent = 'Get Prediction';
+                if (fileInput.files.length > 0) {
+                    predictBtn.disabled = false;
+                }
             }
         });
     </script>
+
 </body>
 </html>

@@ -147,14 +147,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Sign up button functionality
-    const signupBtn = document.querySelector('.signup-btn');
-    if (signupBtn) {
-        signupBtn.addEventListener('click', () => {
-            alert('Sign up functionality would be implemented here!');
-            // Add actual sign up logic
-        });
-    }
+    // Sign up buttons now have direct onclick navigation in HTML
+    // No alert needed
 })
 
 // Team Member Carousel Functions
@@ -269,3 +263,73 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('Carousels initialized'); // Debug log
 });
+
+// Firebase Authentication
+const firebaseConfig = {
+    apiKey: "AIzaSyDZRLFmZ-QkloWceU-IWlbeOnLAsrWfRGQ",
+    authDomain: "virtual-herbal-garden-8d6b0.firebaseapp.com",
+    projectId: "virtual-herbal-garden-8d6b0",
+    storageBucket: "virtual-herbal-garden-8d6b0.firebasestorage.app",
+    messagingSenderId: "914815354828",
+    appId: "1:914815354828:web:5000f8c4a4b8d24b21bf69",
+    measurementId: "G-WTZ67D2RD6"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// Check auth state
+auth.onAuthStateChanged(user => {
+    const userInfo = document.getElementById('userInfo');
+    const userEmail = document.getElementById('userEmail');
+    
+    if (user) {
+        userInfo.style.display = 'flex';
+        userInfo.style.alignItems = 'center';
+        userEmail.textContent = user.email;
+    } else {
+        // Redirect to login page if not logged in
+        window.location.href = 'index.html';
+    }
+});
+
+function showLoginModal() {
+    document.getElementById('authModal').style.display = 'block';
+}
+
+function closeLoginModal() {
+    document.getElementById('authModal').style.display = 'none';
+    document.getElementById('authError').textContent = '';
+}
+
+function login() {
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+    
+    auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+            closeLoginModal();
+        })
+        .catch(e => {
+            document.getElementById('authError').textContent = e.message;
+        });
+}
+
+function register() {
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+    
+    auth.createUserWithEmailAndPassword(email, password)
+        .then(() => {
+            closeLoginModal();
+        })
+        .catch(e => {
+            document.getElementById('authError').textContent = e.message;
+        });
+}
+
+function logout() {
+    auth.signOut().then(() => {
+        window.location.href = 'index.html';
+    });
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Consultation - Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="consultation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Virtual Herbal Garden</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="chat.html">Community</a>
+                <a href="consultation.html" class="active">Consultation</a>
+                <a href="my-bookings.html">My Bookings</a>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1><i class="fas fa-user-md"></i> Expert Consultation</h1>
+            <p>Connect with certified Ayurveda & Herbal Medicine experts</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Filters -->
+        <div class="sidebar">
+            <h3><i class="fas fa-filter"></i> Filters</h3>
+            
+            <div class="filter-section">
+                <h4>Specialization</h4>
+                <label><input type="checkbox" value="Ayurveda" onchange="filterExperts()"> Ayurveda</label>
+                <label><input type="checkbox" value="Herbal Medicine" onchange="filterExperts()"> Herbal Medicine</label>
+                <label><input type="checkbox" value="Yoga Therapy" onchange="filterExperts()"> Yoga Therapy</label>
+                <label><input type="checkbox" value="Nutrition" onchange="filterExperts()"> Nutrition</label>
+            </div>
+
+            <div class="filter-section">
+                <h4>Experience</h4>
+                <label><input type="radio" name="experience" value="all" checked onchange="filterExperts()"> All</label>
+                <label><input type="radio" name="experience" value="5+" onchange="filterExperts()"> 5+ years</label>
+                <label><input type="radio" name="experience" value="10+" onchange="filterExperts()"> 10+ years</label>
+                <label><input type="radio" name="experience" value="15+" onchange="filterExperts()"> 15+ years</label>
+            </div>
+
+            <div class="filter-section">
+                <h4>Availability</h4>
+                <label><input type="checkbox" value="today" onchange="filterExperts()"> Available Today</label>
+                <label><input type="checkbox" value="week" onchange="filterExperts()"> This Week</label>
+            </div>
+
+            <button class="btn-clear-filters" onclick="clearFilters()">Clear All Filters</button>
+        </div>
+
+        <!-- Experts Grid -->
+        <div class="experts-section">
+            <div class="section-header">
+                <h2>Available Experts</h2>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search experts by name or specialization..." onkeyup="searchExperts()">
+                </div>
+            </div>
+
+            <div class="experts-grid" id="expertsGrid">
+                <!-- Experts will be loaded here dynamically -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading experts...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-user-slash"></i>
+                <h3>No Experts Found</h3>
+                <p>Try adjusting your filters or search criteria</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2><i class="fas fa-calendar-check"></i> Book Consultation</h2>
+            
+            <div class="booking-form">
+                <div class="expert-info" id="modalExpertInfo">
+                    <!-- Expert info will be filled here -->
+                </div>
+
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Select Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Select Time Slot</label>
+                        <div id="timeSlots" class="time-slots">
+                            <!-- Time slots will be loaded here -->
+                        </div>
+                    </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Duration</label>
+                    <select id="duration" required>
+                        <option value="30">30 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> Video Platform</label>
+                    <select id="videoPlatform" required>
+                        <option value="jitsi">Jitsi Meet (Instant, No Login)</option>
+                        <option value="google">Google Meet (If Expert Provides)</option>
+                    </select>
+                    <small style="color: #666; margin-top: 5px; display: block;">
+                        Jitsi Meet works instantly. Google Meet link will be sent by expert if available.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-comment-medical"></i> Consultation Reason</label>
+                    <textarea id="consultationReason" rows="4" placeholder="Describe your health concern or questions..." required></textarea>
+                </div>                    <div class="booking-summary">
+                        <h4>Booking Summary</h4>
+                        <p><strong>Fee:</strong> <span id="summaryFee">₹0</span></p>
+                        <p><strong>Date:</strong> <span id="summaryDate">-</span></p>
+                        <p><strong>Time:</strong> <span id="summaryTime">-</span></p>
+                    </div>
+
+                    <button type="submit" class="btn-book"><i class="fas fa-check"></i> Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="consultation.js"></script>
+</body>
+</html>

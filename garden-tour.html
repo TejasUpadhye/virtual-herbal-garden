@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Garden Tour - Ayush Herbal Garden</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="garden-tour.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <!-- 3D Garden Scene - Fullscreen -->
+    <div class="garden-container" id="gardenContainer">
+        <canvas id="gardenCanvas"></canvas>
+        
+        <!-- Home Button -->
+        <button class="home-btn" onclick="window.location.href='home.html'">
+            <i class="fas fa-home"></i>
+        </button>
+
+        <!-- Plant Count -->
+        <div class="plant-count">
+            <span id="currentPlantNum">1</span> / <span class="total-plants">21</span>
+        </div>
+
+        <!-- Plant Hover Tooltip -->
+        <div class="plant-tooltip" id="plantTooltip">
+            <h3 id="tooltipName"></h3>
+            <p id="tooltipScientific"></p>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="nav-arrow nav-left" id="navLeft">
+            <i class="fas fa-chevron-left"></i>
+            <span>Previous Plant</span>
+        </button>
+        <button class="nav-arrow nav-right" id="navRight">
+            <i class="fas fa-chevron-right"></i>
+            <span>Next Plant</span>
+        </button>
+
+        <!-- Current Plant Info Overlay -->
+        <div class="plant-info-overlay" id="plantInfoOverlay">
+            <div class="plant-info-content">
+                <h2 id="currentPlantName"></h2>
+                <p id="currentPlantScientific"></p>
+                <p class="plant-description" id="currentPlantBenefits"></p>
+                <button class="info-btn" id="viewDetailsBtn">
+                    <i class="fas fa-info-circle"></i> View Full Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator" id="progressIndicator">
+            <span class="current-plant">1</span> / <span class="total-plants">9</span>
+        </div>
+    </div>
+
+    <!-- Plant Info Modal -->
+    <div id="plantModal" class="plant-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalPlantImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalPlantName"></h2>
+                    <div class="plant-details">
+                        <div class="detail-item">
+                            <i class="fas fa-flask"></i>
+                            <strong>Scientific Name:</strong>
+                            <span id="modalScientific"></span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-heartbeat"></i>
+                            <strong>Benefits:</strong>
+                            <p id="modalBenefits"></p>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-pills"></i>
+                            <strong>Uses:</strong>
+                            <p id="modalUses"></p>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-book-medical"></i>
+                            <strong>Fun Fact:</strong>
+                            <p id="modalFact"></p>
+                        </div>
+                    </div>
+                    <button class="learn-more-btn" onclick="window.location.href='plant-details.html'">
+                        <i class="fas fa-info-circle"></i> Learn More About All Plants
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="garden-loader">
+                <i class="fas fa-leaf leaf1"></i>
+                <i class="fas fa-leaf leaf2"></i>
+                <i class="fas fa-leaf leaf3"></i>
+            </div>
+            <p>Loading Virtual Garden...</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="garden-tour.js"></script>
+</body>
+</html>

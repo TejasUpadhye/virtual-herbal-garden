@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="consultation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .bookings-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .bookings-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .bookings-header h1 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary-green);
+            border-bottom-color: var(--primary-green);
+        }
+
+        .bookings-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .booking-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .booking-status {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .booking-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .booking-status.confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .booking-status.completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .booking-status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .booking-details h3 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .booking-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .info-item i {
+            color: var(--primary-green);
+            width: 20px;
+        }
+
+        .booking-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-action-small {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-join {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-join:hover {
+            background: var(--dark-green);
+        }
+
+        .btn-cancel {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+
+        .btn-review {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-review:hover {
+            background: #e0a800;
+        }
+
+        .empty-bookings {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .empty-bookings i {
+            font-size: 64px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .empty-bookings h3 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .empty-bookings a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-badge.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .booking-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .booking-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Virtual Herbal Garden</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="chat.html">Community</a>
+                <a href="consultation.html">Consultation</a>
+                <a href="my-bookings.html" class="active">My Bookings</a>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="bookings-container">
+        <div class="bookings-header">
+            <h1><i class="fas fa-calendar-check"></i> My Consultations</h1>
+            <p>View and manage your consultation bookings</p>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="filterBookings('all')">All Bookings</button>
+                <button class="tab" onclick="filterBookings('pending')">Pending</button>
+                <button class="tab" onclick="filterBookings('confirmed')">Confirmed</button>
+                <button class="tab" onclick="filterBookings('completed')">Completed</button>
+                <button class="tab" onclick="filterBookings('cancelled')">Cancelled</button>
+            </div>
+        </div>
+
+        <div class="bookings-list" id="bookingsList">
+            <!-- Bookings will be loaded here -->
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading your bookings...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReviewModal()">&times;</span>
+            <h2><i class="fas fa-star"></i> Rate Your Consultation</h2>
+            
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label>Expert Name</label>
+                    <input type="text" id="reviewExpertName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="star-rating">
+                        <i class="fas fa-star" data-rating="1" onclick="setRating(1)"></i>
+                        <i class="fas fa-star" data-rating="2" onclick="setRating(2)"></i>
+                        <i class="fas fa-star" data-rating="3" onclick="setRating(3)"></i>
+                        <i class="fas fa-star" data-rating="4" onclick="setRating(4)"></i>
+                        <i class="fas fa-star" data-rating="5" onclick="setRating(5)"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Review</label>
+                    <textarea id="reviewText" rows="4" placeholder="Share your experience..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-book">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .star-rating {
+            font-size: 32px;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .star-rating i {
+            transition: color 0.3s;
+        }
+
+        .star-rating i:hover,
+        .star-rating i.active {
+            color: #ffa500;
+        }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="my-bookings.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Marketplace - Compare & Buy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='home.html'">
+                <i class="fas fa-leaf"></i>
+                <span>AYUSH Marketplace</span>
+            </div>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for herbs, oils, powders...">
+            </div>
+            <button class="back-btn" onclick="window.location.href='home.html'">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>🌿 Compare Prices from Top Herbal Vendors</h1>
+            <p>Find the best deals on authentic Ayurvedic herbs, oils, and supplements</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-store"></i>
+                    <span><strong>500+</strong> Vendors</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-leaf"></i>
+                    <span><strong>2000+</strong> Products</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tag"></i>
+                    <span><strong>Save up to 40%</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories-section">
+        <h2><i class="fas fa-th-large"></i> Shop by Category</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('powder')">
+                <i class="fas fa-mortar-pestle"></i>
+                <h3>Herbal Powders</h3>
+                <p>250+ products</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('oil')">
+                <i class="fas fa-tint"></i>
+                <h3>Essential Oils</h3>
+                <p>180+ products</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('capsules')">
+                <i class="fas fa-pills"></i>
+                <h3>Capsules</h3>
+                <p>320+ products</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('dried')">
+                <i class="fas fa-seedling"></i>
+                <h3>Dried Herbs</h3>
+                <p>200+ products</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2><i class="fas fa-fire"></i> Popular Herbs</h2>
+            <div class="filter-controls">
+                <select id="sortFilter">
+                    <option value="popular">Most Popular</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="discount">Best Discount</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Price Comparison Modal -->
+    <div class="modal" id="compareModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="product-header">
+                <img id="modalProductImage" src="" alt="">
+                <div class="product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p id="modalProductDesc"></p>
+                    <div class="product-meta">
+                        <span class="rating">
+                            <i class="fas fa-star"></i> 
+                            <span id="modalRating">4.5</span>
+                        </span>
+                        <span class="reviews" id="modalReviews">(1,234 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-balance-scale"></i> Compare Prices from Vendors</h3>
+            
+            <div class="vendor-comparison" id="vendorList">
+                <!-- Vendor cards will be dynamically loaded -->
+            </div>
+
+            <div class="price-alert">
+                <i class="fas fa-bell"></i>
+                <span>Set price alert to get notified when price drops</span>
+                <button class="alert-btn">Set Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="marketplace.js"></script>
+</body>
+</html>

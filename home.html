@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYUSH - Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+
+<body>
+    <header class="ashoka-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>AYUSH</span>
+            </div>
+            <nav class="main-nav">
+                <a href="home.html" class="nav-link active">Home</a>
+                <a href="templates/predict.html" class="nav-link">Identify Plant</a>
+                <a href="https://rakt3011.github.io/Ar_test/" class="nav-link">AR</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="game.html" class="nav-link">Garden Game</a>
+                <a href="chat.html" class="nav-link">Community</a>
+                <a href="consultation.html" class="nav-link consultation-link">Consultation</a>
+            </nav>
+            <div class="user-profile">
+                <div id="userInfo" class="user-info" style="display:none;">
+                    <span id="userEmail" style="color: white; margin-right: 15px; font-size: 14px;"></span>
+                    <button onclick="logout()" class="logout-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: 500;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>AYUSH Plants</h1>
+                    <p>AYUSH (Ayurveda, Yoga & Naturopathy, Unani, Siddha, and Homeopathy) represents India's
+                        traditional medicine systems. Our digital platform showcases medicinal plants used across these
+                        systems, combining ancient wisdom with modern technology to preserve and promote traditional
+                        herbal knowledge for healthcare and wellness.</p>
+                    <button class="explore-btn">EXPLORE MORE</button>
+                    <!-- <div class="hero-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                    </div> -->
+                </div>
+                <div class="hero-visual">
+                    <div class="plant-growing">
+                        <div class="soil-base"></div>
+                        <div class="plant-stem"></div>
+                        <div class="plant-leaves">
+                            <div class="leaf leaf-1"></div>
+                            <div class="leaf leaf-2"></div>
+                            <div class="leaf leaf-3"></div>
+                            <div class="leaf leaf-4"></div>
+                            <div class="leaf leaf-5"></div>
+                        </div>
+                        <div class="plant-pot"></div>
+                    </div>
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">🌿</div>
+                        <div class="floating-card card-2">🏔️</div>
+                        <div class="floating-card card-3">🌱</div>
+                        <div class="floating-card card-4">🍃</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plant Cards Gallery -->
+        <section class="plants-gallery">
+            <div class="gallery-container">
+                <div class="plant-card" data-plant="tulsi">
+                    <!-- <div class="card-image">
+                        <img src="images/Tulsi.jpg" alt="Tulsi">
+                    </div> -->
+                    <div class="card-image">
+                        <model-viewer src="models/tulsi.glb" alt="Ashwagandha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Tulsi (Holy Basil)</h3>
+                        <p>Sacred in Ayurveda, Tulsi is known as the "Queen of Herbs" with powerful adaptogenic and
+                            immune-boosting properties used across all AYUSH systems.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('tulsi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="ashwagandha">
+                    <div class="card-image">
+                        <model-viewer src="models/Ahwagandha.glb" alt="Ashwagandha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Ashwagandha</h3>
+                        <p>Known as "Indian Winter Cherry" in Ayurveda and Unani systems, this powerful adaptogen helps
+                            combat stress and enhances vitality.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('ashwagandha')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="turmeric">
+                    <div class="card-image">
+                        <model-viewer src="models/Turmeric.glb" alt="Turmeric" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Turmeric (Haldi)</h3>
+                        <p>A golden herb revered in Ayurveda and Siddha systems for its anti-inflammatory and healing
+                            properties, used extensively in AYUSH formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('turmeric')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="cinnamon">
+                    <div class="card-image">
+                        <model-viewer src="models/Cinnamon.glb" alt="Cinnamon" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cinnamon (Dalchini)</h3>
+                        <p>Used in Ayurveda and Unani systems for diabetes management and digestive health, this
+                            aromatic bark is a key AYUSH medicinal plant.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('cinnamon')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="cardamom">
+                    <div class="card-image">
+                        <model-viewer src="models/Cardamom.glb" alt="Cardamom" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cardamom (Elaichi)</h3>
+                        <p>The "Queen of Spices" in Ayurveda and Siddha medicine, valued for digestive health and
+                            respiratory wellness in AYUSH treatments.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('cardamom')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="clove">
+                    <div class="card-image">
+                        <model-viewer src="models/clove.glb" alt="Clove" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Clove (Laung)</h3>
+                        <p>Extensively used in Ayurveda, Unani, and Siddha systems for dental care, pain relief, and
+                            respiratory health in traditional AYUSH formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('clove')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="curry">
+                    <div class="card-image">
+                        <model-viewer src="models/Curry_Leaf_Plant_1123182508_texture.glb" alt="Curry Leaf" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Curry Leaf (Murraya koenigii)</h3>
+                        <p>Widely used in Indian cooking and traditional medicine; supports digestion and has antioxidant properties.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('curry')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="pachauli">
+                    <div class="card-image">
+                        <model-viewer src="models/pachauli_plant_1123182553_texture.glb" alt="Pachauli" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pachauli (Patchouli)</h3>
+                        <p>An aromatic plant used in perfumery and traditional remedies; prized for its essential oil.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('pachauli')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="bhramhi">
+                    <div class="card-image">
+                        <model-viewer src="models/Brahmi_plant_1123182626_texture.glb" alt="Brahmi" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Brahmi</h3>
+                        <p>A classical Ayurvedic herb used for cognitive support, memory enhancement, and neuroprotective benefits. Enhances brain function and memory.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('bhramhi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="giloy">
+                    <div class="card-image">
+                        <model-viewer src="models/giloy_plant_1123182643_texture.glb" alt="Giloy" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Giloy (Guduchi)</h3>
+                        <p>Known as "Amrita" or nectar of immortality in Ayurveda. Powerful immune booster, effective in fever management, and enhances body's defense mechanism.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('giloy')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="amla">
+                    <div class="card-image">
+                        <model-viewer src="models/Amla_plant_1123182608_texture.glb" alt="Amla" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Amla (Indian Gooseberry)</h3>
+                        <p>Rich in Vitamin C and antioxidants, Amla is a cornerstone of Ayurvedic medicine. Supports immunity, promotes hair growth, and rejuvenates the body.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('amla')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="shatavari">
+                    <div class="card-image">
+                        <model-viewer src="models/shatavari_v2_plant_1123185549_texture.glb" alt="Shatavari" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Shatavari</h3>
+                        <p>A powerful adaptogen and rejuvenating herb in Ayurveda. Supports women's health, hormonal balance, and reproductive wellness across all life stages.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('shatavari')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="neem">
+                    <div class="card-image">
+                        <model-viewer src="models/Neem_plant_1123182656_texture.glb" alt="Neem" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Neem</h3>
+                        <p>Nature's pharmacy with antibacterial, antifungal, and antiviral properties. Used extensively in Ayurveda for skin health, blood purification, and immunity.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('neem')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="moringa">
+                    <div class="card-image">
+                        <model-viewer src="models/Moringa_plant_1123182713_texture.glb" alt="Moringa" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Moringa (Drumstick Tree)</h3>
+                        <p>Nutrient powerhouse with 90+ nutrients. Used in Ayurveda for malnutrition, diabetes management, and overall wellness. Every part of the tree is beneficial.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('moringa')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="stevia">
+                    <div class="card-image">
+                        <model-viewer src="models/Stevia_plant_1123182743_texture.glb" alt="Stevia" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Stevia</h3>
+                        <p>Natural zero-calorie sweetener, diabetic-friendly alternative to sugar. Used in AYUSH for blood sugar management and as a healthy sweetening agent.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('stevia')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="kalmegh">
+                    <div class="card-image">
+                        <model-viewer src="models/kalmegh_1123182727_texture.glb" alt="Kalmegh" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Kalmegh (Andrographis)</h3>
+                        <p>Known as "King of Bitters" in Ayurveda. Powerful immune modulator, effective against infections, fever, and respiratory ailments. Liver protective properties.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('kalmegh')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="haritaki">
+                    <div class="card-image">
+                        <model-viewer src="models/haritki_plant_1123182756_texture.glb" alt="Haritaki" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Haritaki</h3>
+                        <p>One of the three fruits in Triphala. Revered in Ayurveda for digestive health, detoxification, and rejuvenation. Balances all three doshas.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('haritaki')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="bibhitaki">
+                    <div class="card-image">
+                        <model-viewer src="models/bibhitaki_plant_1123182807_texture.glb" alt="Bibhitaki" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Bibhitaki (Bahera)</h3>
+                        <p>Second fruit of Triphala. Supports respiratory health, removes toxins, and promotes healthy metabolism. Excellent for kapha dosha balance.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('bibhitaki')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="arjuna">
+                    <div class="card-image">
+                        <model-viewer src="models/arjun_plant_1123184139_texture.glb" alt="Arjuna" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Arjuna</h3>
+                        <p>Cardiac tonic in Ayurveda. Strengthens heart muscles, regulates blood pressure, and supports cardiovascular health. Backed by modern scientific research.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('arjuna')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="punarnava">
+                    <div class="card-image">
+                        <model-viewer src="models/punarnava_plant_1123184155_texture.glb" alt="Punarnava" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Punarnava</h3>
+                        <p>Meaning "that which renews" in Sanskrit. Powerful diuretic and rejuvenator. Supports kidney function, reduces water retention, and detoxifies the body.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('punarnava')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="gokshura">
+                    <div class="card-image">
+                        <model-viewer src="models/gokshura_plant_1123184208_texture.glb" alt="Gokshura" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Gokshura</h3>
+                        <p>Renowned for urinary tract health and vitality. Supports kidney function, reproductive wellness, and athletic performance. Balances vata and pitta doshas.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('gokshura')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="shankhpushpi">
+                    <div class="card-image">
+                        <model-viewer src="models/shankhpushpi_plant_1123184218_texture.glb" alt="Shankhpushpi" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Shankhpushpi</h3>
+                        <p>Brain tonic in Ayurveda. Enhances memory, concentration, and cognitive function. Calms the mind, reduces stress, and improves mental clarity.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('shankhpushpi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="pippali">
+                    <div class="card-image">
+                        <model-viewer src="models/pipalli_plant_1123184229_texture.glb" alt="Pippali" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pippali (Long Pepper)</h3>
+                        <p>Part of Trikatu formulation. Enhances digestion, respiratory health, and bioavailability of other herbs. Kindles digestive fire (Agni) in Ayurveda.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('pippali')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="mulethi">
+                    <div class="card-image">
+                        <model-viewer src="models/mulethi_v2_1123190304_texture.glb" alt="Mulethi" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mulethi (Licorice)</h3>
+                        <p>Natural demulcent and expectorant. Soothes respiratory tract, supports digestive health, and harmonizes herbal formulations in Ayurveda and Unani systems.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('mulethi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="kutki">
+                    <div class="card-image">
+                        <model-viewer src="models/kutki_1123184249_texture.glb" alt="Kutki" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Kutki</h3>
+                        <p>Himalayan herb for liver health. Powerful hepatoprotective and detoxifying properties. Supports bile production and overall liver function in AYUSH medicine.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('kutki')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="aloevera">
+                    <div class="card-image">
+                        <model-viewer src="models/Aloe_Serenity_1123185522_texture.glb" alt="Aloe Vera" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Aloe Vera</h3>
+                        <p>Versatile healing plant in all AYUSH systems. Soothes skin, supports digestive health, boosts immunity, and provides cooling effects. Rich in vitamins and minerals.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('aloevera')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="senna">
+                    <div class="card-image">
+                        <model-viewer src="models/senna_plant_1123185535_texture.glb" alt="Senna" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Senna</h3>
+                        <p>Natural laxative used in Ayurveda and Unani. Relieves constipation, supports bowel regularity, and aids in detoxification. Used in Triphala Churna formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('senna')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="ginger">
+                    <div class="card-image">
+                        <model-viewer src="models/Ginger_plant_1123185605_texture.glb" alt="Ginger" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Ginger (Adrak)</h3>
+                        <p>Universal medicine in AYUSH. Anti-inflammatory, digestive aid, nausea relief, and immune booster. Part of Trikatu and numerous Ayurvedic formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('ginger')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="nirgundi">
+                    <div class="card-image">
+                        <model-viewer src="models/nirgundi_1123185620_texture.glb" alt="Nirgundi" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Nirgundi</h3>
+                        <p>Anti-inflammatory herb in Ayurveda. Used for joint pain, arthritis, and respiratory ailments. Effective in pain management and wound healing.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('nirgundi')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="lemongrass">
+                    <div class="card-image">
+                        <model-viewer src="models/Lemongrass_plant_1123190204_texture.glb" alt="Lemongrass" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Lemongrass</h3>
+                        <p>Aromatic herb with antimicrobial properties. Used in Ayurveda for digestion, fever management, and stress relief. Essential oil valued in aromatherapy.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('lemongrass')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="vetiver">
+                    <div class="card-image">
+                        <model-viewer src="models/Vetiver_Roots_1123190326_texture.glb" alt="Vetiver" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Vetiver (Khus)</h3>
+                        <p>Cooling herb in Ayurveda. Used for its calming and grounding properties. Supports nervous system health, reduces stress, and provides cooling effects in summer.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('vetiver')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="geranium">
+                    <div class="card-image">
+                        <model-viewer src="models/Geranium_v2_plant_1123193014_texture.glb" alt="Geranium" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Geranium</h3>
+                        <p>Used in aromatherapy and Naturopathy. Balances hormones, supports skin health, and provides emotional balance. Essential oil valued for its therapeutic properties.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('geranium')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="vasaka">
+                    <div class="card-image">
+                        <model-viewer src="models/vasaka.glb" alt="Vasaka" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Vasaka (Malabar Nut)</h3>
+                        <p>Powerful respiratory herb in Ayurveda. Excellent bronchodilator and expectorant. Used for asthma, bronchitis, and respiratory congestion relief.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('vasaka')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="blackpepper">
+                    <div class="card-image">
+                        <model-viewer src="models/placeholder.glb" alt="Black Pepper" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Black Pepper (Kali Mirch)</h3>
+                        <p>King of spices and part of Trikatu. Enhances bioavailability of nutrients, stimulates digestion, and has antimicrobial properties in AYUSH formulations.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('blackpepper')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="manjistha">
+                    <div class="card-image">
+                        <model-viewer src="models/placeholder.glb" alt="Manjistha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Manjistha</h3>
+                        <p>Blood purifier in Ayurveda. Supports healthy skin, detoxification, and lymphatic drainage. Used for skin conditions and complexion improvement.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('manjistha')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="nagarmotha">
+                    <div class="card-image">
+                        <model-viewer src="models/placeholder.glb" alt="Nagarmotha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Nagarmotha</h3>
+                        <p>Digestive tonic in Ayurveda and Unani. Relieves indigestion, flatulence, and menstrual discomfort. Balances kapha and pitta doshas effectively.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('nagarmotha')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="vidanga">
+                    <div class="card-image">
+                        <model-viewer src="models/placeholder.glb" alt="Vidanga" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Vidanga</h3>
+                        <p>Anti-parasitic herb in Ayurveda. Used for intestinal worms, digestive disorders, and obesity management. Kindles digestive fire and supports metabolism.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('vidanga')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="bel">
+                    <div class="card-image">
+                        <model-viewer src="models/bel_plant_1123193040_texture.glb" alt="Bel" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Bel (Aegle marmelos)</h3>
+                        <p>Sacred tree with medicinal fruit. Excellent for digestive disorders, diarrhea, and dysentery. All parts used in Ayurveda for various ailments.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('bel')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plant-card" data-plant="sarpagandha">
+                    <div class="card-image">
+                        <model-viewer src="models/sarpagandha_plant_1123193024_texture.glb" alt="Sarpagandha" auto-rotate camera-controls
+                            style="width: 100%; height: 200px;"></model-viewer>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sarpagandha (Rauvolfia serpentina)</h3>
+                        <p>Renowned for blood pressure management. Calming effect on nervous system, treats hypertension and insomnia. Important in modern and traditional medicine.</p>
+                        <div class="card-actions">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="detail-btn" onclick="viewPlantDetails('sarpagandha')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="faq-container">
+                <div class="faq-content">
+                    <h2>General FAQs</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What is the AYUSH Virtual Herbal Garden?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>The AYUSH Virtual Herbal Garden is a digital knowledge platform designed to:</p>
+                                <ul>
+                                    <li>Showcase authentic medicinal plants used in Ayurveda, Yoga & Naturopathy, Unani,
+                                        Siddha, and Homeopathy systems.</li>
+                                    <li>Provide interactive 3D models for better visualization of plant structures.</li>
+                                    <li>Bridge traditional wisdom with modern technology for education, research, and
+                                        public awareness.</li>
+                                    <li>Encourage sustainable cultivation and conservation of medicinal flora.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What AYUSH systems are covered in this platform?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>The platform comprehensively covers all five AYUSH systems:</p>
+                                <ul>
+                                    <li><strong>Ayurveda</strong> – Traditional Indian medicine focusing on body
+                                        constitution (doshas) and herbal formulations.</li>
+                                    <li><strong>Yoga & Naturopathy</strong> – Practices that integrate physical
+                                        postures, breathing, and natural therapies for holistic wellness.</li>
+                                    <li><strong>Unani</strong> – Greco-Arabic medicine emphasizing balance of humors and
+                                        herbal-mineral remedies.</li>
+                                    <li><strong>Siddha</strong> – Ancient Tamil system using herbs, minerals, and
+                                        lifestyle practices for prevention and cure.</li>
+                                    <li><strong>Homeopathy</strong> – German-origin system using highly diluted remedies
+                                        for natural stimulation of healing.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How are AYUSH plants different from regular medicinal plants?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>AYUSH plants hold a distinct status compared to general medicinal flora because:</p>
+                                <ul>
+                                    <li>They are <strong>documented in classical medical texts</strong> with centuries
+                                        of traditional usage.</li>
+                                    <li>Recognized officially by the <strong>Ministry of AYUSH, Government of
+                                            India</strong>.</li>
+                                    <li>Backed by <strong>pharmacopoeial standards</strong> for quality, safety, and
+                                        efficacy.</li>
+                                    <li>Integrated into <strong>formal healthcare systems</strong> including AYUSH
+                                        hospitals and wellness centers.</li>
+                                    <li>Validated through <strong>modern scientific research</strong> while retaining
+                                        cultural and traditional significance.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="faq-illustration">
+                    <div class="faq-image">
+                        <img src="UI_Images/faqImg.png" alt="Herbal Garden">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-us-section">
+            <h2>About Us</h2>
+            <div class="about-container">
+                <div class="about-sections-wrapper">
+                    <div class="team-members">
+                        <h3>Development Team</h3>
+                        <div class="team-carousel">
+                            <button class="team-nav prev-btn" onclick="changeTeamMember(-1); console.log('Team prev clicked');">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="member-display">
+                                <div class="member-card active" data-member="0">
+                                    <div class="member-info">
+                                        <h4>Shubham Gandhar</h4>
+                                        <p class="usn">USN: 1BY22CS173</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs173@bmsit.in">1by22cs173@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="1">
+                                    <div class="member-info">
+                                        <h4>Upadhye Tejas Sachindeo</h4>
+                                        <p class="usn">USN: 1BY22CS187</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs187@bmsit.in">1by22cs187@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="2">
+                                    <div class="member-info">
+                                        <h4>Vivek Pradhan</h4>
+                                        <p class="usn">USN: 1BY22CS203</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs203@bmsit.in">1by22cs203@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="member-card" data-member="3">
+                                    <div class="member-info">
+                                        <h4>Yeddula Nandan Reddy</h4>
+                                        <p class="usn">USN: 1BY22CS207</p>
+                                        <p class="email">
+                                            <i class="fas fa-envelope"></i>
+                                            <a href="mailto:1by22cs207@bmsit.in">1by22cs207@bmsit.in</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="team-nav next-btn" onclick="changeTeamMember(1); console.log('Team next clicked');">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="team-indicators">
+                            <span class="indicator active" onclick="showTeamMember(0)"></span>
+                            <span class="indicator" onclick="showTeamMember(1)"></span>
+                            <span class="indicator" onclick="showTeamMember(2)"></span>
+                            <span class="indicator" onclick="showTeamMember(3)"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-section">
+                        <h3>Faculty & Mentors</h3>
+                        <div class="faculty-carousel">
+                            <button class="faculty-nav prev-btn" onclick="changeFacultyMember(-1); console.log('Faculty prev clicked');">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="faculty-display">
+                                <div class="faculty-card active" data-faculty="0">
+                                    <div class="faculty-info">
+                                        <h4>Dr. Aruna Kumari Ma'am</h4>
+                                        <p class="role">Major Project Guide</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faculty-card" data-faculty="1">
+                                    <div class="faculty-info">
+                                        <h4>Prof.Rajesh N V Sir</h4>
+                                        <p class="role">Project Coordinator</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faculty-card" data-faculty="2">
+                                    <div class="faculty-info">
+                                        <h4>Dr. Radhika Ma'am</h4>
+                                        <p class="role">Cluster Head</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="faculty-nav next-btn" onclick="changeFacultyMember(1); console.log('Faculty next clicked');">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="faculty-indicators">
+                            <span class="indicator active" onclick="showFacultyMember(0)"></span>
+                            <span class="indicator" onclick="showFacultyMember(1)"></span>
+                            <span class="indicator" onclick="showFacultyMember(2)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2>Discover the Future of AYUSH Medicine</h2>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <button class="signup-btn" onclick="window.location.href='garden-tour.html'" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative; overflow: hidden;">
+                    <i class="fas fa-map-marked-alt"></i> VIRTUAL GARDEN TOUR
+                </button>
+                <button class="signup-btn" onclick="window.location.href='plant-details.html'">
+                    <i class="fas fa-seedling"></i> EXPLORE AYUSH PLANTS
+                </button>
+                <button class="signup-btn" onclick="window.location.href='marketplace.html'" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="fas fa-shopping-cart"></i> BUY HERBS & COMPARE PRICES
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat Bubble -->
+    <div class="chat-bubble">
+        <div class="chat-icon ">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-container">
+            <div class="chat-header">
+                <span>AYUSH Assistant</span>
+                <span class="close-btn"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="chat-messages"></div>
+            <div class="chat-input-container">
+                <textarea class="chat-input" placeholder="Type your message..." rows="1"></textarea>
+                <button class="send-btn" title="Send message">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="closeAuthModal" class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login / Register</h2>
+            <input type="email" id="authEmail" placeholder="Email" required><br>
+            <input type="password" id="authPassword" placeholder="Password" required><br>
+            <button onclick="login()">Login</button>
+            <button onclick="register()">Register</button>
+            <div id="authError" style="color:red;"></div>
+        </div>
+    </div>
+
+    <!-- Firebase v9 Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script src="mainScript.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

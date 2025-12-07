@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Virtual Herbal Garden</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="chat.html" class="active">Community</a>
+                <a href="consultation.html">Consultation</a>
+                <a href="my-bookings.html">My Bookings</a>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <!-- Users Sidebar -->
+        <div class="users-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-users"></i> All Members</h3>
+                <span class="user-count" id="userCount">0</span>
+            </div>
+            <div class="search-users">
+                <input type="text" id="searchUsers" placeholder="Search members...">
+            </div>
+            <div class="users-list" id="usersList">
+                <!-- Users will be populated here -->
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <h2><i class="fas fa-comments"></i> Community Discussion</h2>
+                    <p class="chat-description">Share your thoughts and discuss with the community</p>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be populated here -->
+            </div>
+
+            <div class="message-input-area">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="Share your thoughts with the community..." rows="2"></textarea>
+                    <button id="sendBtn" class="btn-send">
+                        <i class="fas fa-paper-plane"></i> Post
+                    </button>
+                </div>
+                <div id="messageError" style="color: #e74c3c; margin-top: 10px; display: none; font-size: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

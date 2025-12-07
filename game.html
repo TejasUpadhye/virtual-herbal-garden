@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Legends: The Garden Saga - Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Herbal Legends</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="chat.html">Community</a>
+                <a href="game.html" class="active">Garden Game</a>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Story Intro Screen -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <h1 class="story-title">🌿 Herbal Legends: The Garden Saga 🌿</h1>
+            <div class="story-text">
+                <p>Long ago, the mystical <strong>Garden of Eternal Bloom</strong> thrived under the care of the ancient <strong>Herbmasters</strong>.</p>
+                <p>But when the <strong>Shadow Blight</strong> swept across the land, the garden withered, and the sacred herbs were scattered.</p>
+                <p>As the last descendant of the Herbmasters, you must restore the garden, defeat the Blight Lords, and unlock the secrets of the <strong>100 Sacred Herbs</strong>.</p>
+                <p class="quest-start">Your journey begins in the <strong>Forgotten Valley</strong>...</p>
+            </div>
+            <button class="start-btn" onclick="startGame()">
+                <i class="fas fa-play"></i> Begin Your Journey
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Game UI -->
+    <div class="game-container" id="gameContainer" style="display:none;">
+        <!-- Top HUD -->
+        <div class="game-hud">
+            <div class="hud-left">
+                <div class="player-info">
+                    <div class="avatar-frame">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="level-badge" id="playerLevel">1</span>
+                    </div>
+                    <div class="player-details">
+                        <div class="player-name" id="playerName">Novice Gardener</div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar" id="xpBar"></div>
+                            <span class="xp-text" id="xpText">0/100 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="chapter-info">
+                    <i class="fas fa-book-open"></i>
+                    <span id="chapterName">Chapter 1: The Awakening</span>
+                </div>
+                <div class="level-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="levelName">Level 1: Forgotten Valley</span>
+                </div>
+            </div>
+            
+            <div class="hud-right">
+                <div class="resource-display">
+                    <div class="resource-item gold">
+                        <i class="fas fa-coins"></i>
+                        <span id="gold">50</span>
+                    </div>
+                    <div class="resource-item gems">
+                        <i class="fas fa-gem"></i>
+                        <span id="gems">0</span>
+                    </div>
+                    <div class="resource-item energy">
+                        <i class="fas fa-bolt"></i>
+                        <span id="energy">100</span>/100
+                    </div>
+                </div>
+                <button class="menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="side-panel" id="sidePanel">
+            <div class="panel-tabs">
+                <button class="panel-tab active" onclick="showPanelTab('quests')">
+                    <i class="fas fa-scroll"></i> Quests
+                </button>
+                <button class="panel-tab" onclick="showPanelTab('inventory')">
+                    <i class="fas fa-backpack"></i> Inventory
+                </button>
+                <button class="panel-tab" onclick="showPanelTab('skills')">
+                    <i class="fas fa-magic"></i> Skills
+                </button>
+                <button class="panel-tab" onclick="showPanelTab('achievements')">
+                    <i class="fas fa-trophy"></i> Achievements
+                </button>
+            </div>
+            <div class="panel-content" id="panelContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-main">
+            <!-- NPC Dialog -->
+            <div class="npc-dialog" id="npcDialog" style="display:none;">
+                <div class="npc-portrait">
+                    <img id="npcPortrait" src="" alt="NPC">
+                </div>
+                <div class="dialog-content">
+                    <div class="npc-name" id="npcName"></div>
+                    <div class="dialog-text" id="dialogText"></div>
+                    <div class="dialog-choices" id="dialogChoices"></div>
+                </div>
+            </div>
+
+            <!-- Garden Canvas -->
+            <canvas id="gardenCanvas"></canvas>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <button class="skill-btn" title="Plant Seeds" onclick="useSkill('plant')">
+                    <i class="fas fa-seedling"></i>
+                    <span class="cooldown" id="cooldown-plant"></span>
+                </button>
+                <button class="skill-btn" title="Water" onclick="useSkill('water')">
+                    <i class="fas fa-tint"></i>
+                    <span class="cooldown" id="cooldown-water"></span>
+                </button>
+                <button class="skill-btn" title="Harvest" onclick="useSkill('harvest')">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span class="cooldown" id="cooldown-harvest"></span>
+                </button>
+                <button class="skill-btn" title="Fertilize" onclick="useSkill('fertilize')">
+                    <i class="fas fa-leaf"></i>
+                    <span class="cooldown" id="cooldown-fertilize"></span>
+                </button>
+                <button class="skill-btn ultimate" title="Nature's Blessing" onclick="useSkill('ultimate')">
+                    <i class="fas fa-sun"></i>
+                    <span class="cooldown" id="cooldown-ultimate"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div class="modal" id="shopModal">
+            <div class="modal-content large">
+                <span class="close" onclick="closeModal('shopModal')">&times;</span>
+                <h2><i class="fas fa-store"></i> Mystical Seed Emporium</h2>
+                <div class="shop-tabs">
+                    <button class="shop-tab active" onclick="showShopTab('seeds')">Seeds</button>
+                    <button class="shop-tab" onclick="showShopTab('tools')">Tools</button>
+                    <button class="shop-tab" onclick="showShopTab('upgrades')">Upgrades</button>
+                    <button class="shop-tab" onclick="showShopTab('cosmetics')">Cosmetics</button>
+                </div>
+                <div id="shopContent"></div>
+            </div>
+        </div>
+
+        <!-- Level Complete Modal -->
+        <div class="modal" id="levelCompleteModal">
+            <div class="modal-content victory">
+                <div class="victory-star">⭐</div>
+                <h2>Level Complete!</h2>
+                <div id="levelRewards"></div>
+                <button class="next-level-btn" onclick="nextLevel()">
+                    Continue Journey <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="game.js?v=2"></script>
+</body>
+</html>

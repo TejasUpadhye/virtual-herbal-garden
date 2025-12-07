@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plant Details - AYUSH Virtual Herbal Garden</title>
     <link rel="stylesheet" href="styles.css">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -25,15 +24,18 @@
                 <span>AYUSH</span>
             </div>
             <nav class="main-nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="#garden" class="nav-link">Garden</a>
-                <a href="#explore" class="nav-link">Explore</a>
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="chat.html" class="nav-link">Community</a>
                 <a href="#my-garden" class="nav-link">My Garden</a>
-                <div class="dashboard-btn">DASHBOARD</div>
+                <a href="consultation.html" class="nav-link consultation-link">Consultation</a>
             </nav>
             <div class="user-profile">
-                <div class="profile-avatar">
-                    <i class="fas fa-user"></i>
+                <div id="userInfo" class="user-info" style="display:none;">
+                    <span id="userEmail" style="color: white; margin-right: 15px; font-size: 14px;"></span>
+                    <button onclick="logoutUser()" class="logout-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: 500;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
                 </div>
             </div>
         </div>
@@ -87,10 +89,175 @@
                     <div class="plant-thumb">🟤</div>
                     <div class="plant-name">Clove</div>
                 </div>
+
+                <div class="plant-nav-item" data-plant="bhramhi">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Brahmi</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="giloy">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Giloy</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="amla">
+                    <div class="plant-thumb">🟢</div>
+                    <div class="plant-name">Amla</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="shatavari">
+                    <div class="plant-thumb">🌱</div>
+                    <div class="plant-name">Shatavari</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="neem">
+                    <div class="plant-thumb">🌳</div>
+                    <div class="plant-name">Neem</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="moringa">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Moringa</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="stevia">
+                    <div class="plant-thumb">🌱</div>
+                    <div class="plant-name">Stevia</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="kalmegh">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Kalmegh</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="haritaki">
+                    <div class="plant-thumb">🟤</div>
+                    <div class="plant-name">Haritaki</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="bibhitaki">
+                    <div class="plant-thumb">🟤</div>
+                    <div class="plant-name">Bibhitaki</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="arjuna">
+                    <div class="plant-thumb">🌳</div>
+                    <div class="plant-name">Arjuna</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="punarnava">
+                    <div class="plant-thumb">🌱</div>
+                    <div class="plant-name">Punarnava</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="gokshura">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Gokshura</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="shankhpushpi">
+                    <div class="plant-thumb">🌸</div>
+                    <div class="plant-name">Shankhpushpi</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="pippali">
+                    <div class="plant-thumb">🌶️</div>
+                    <div class="plant-name">Pippali</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="mulethi">
+                    <div class="plant-thumb">🟤</div>
+                    <div class="plant-name">Mulethi</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="kutki">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Kutki</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="aloevera">
+                    <div class="plant-thumb">🌵</div>
+                    <div class="plant-name">Aloe Vera</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="senna">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Senna</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="ginger">
+                    <div class="plant-thumb">🫚</div>
+                    <div class="plant-name">Ginger</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="nirgundi">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Nirgundi</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="lemongrass">
+                    <div class="plant-thumb">🌾</div>
+                    <div class="plant-name">Lemongrass</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="vetiver">
+                    <div class="plant-thumb">🌾</div>
+                    <div class="plant-name">Vetiver</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="geranium">
+                    <div class="plant-thumb">🌺</div>
+                    <div class="plant-name">Geranium</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="vasaka">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Vasaka</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="curry">
+                    <div class="plant-thumb">🍃</div>
+                    <div class="plant-name">Curry Leaf</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="pachauli">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Patchouli</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="blackpepper">
+                    <div class="plant-thumb">⚫</div>
+                    <div class="plant-name">Black Pepper</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="manjistha">
+                    <div class="plant-thumb">🔴</div>
+                    <div class="plant-name">Manjistha</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="nagarmotha">
+                    <div class="plant-thumb">🌾</div>
+                    <div class="plant-name">Nagarmotha</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="vidanga">
+                    <div class="plant-thumb">🔴</div>
+                    <div class="plant-name">Vidanga</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="bel">
+                    <div class="plant-thumb">🍈</div>
+                    <div class="plant-name">Bel</div>
+                </div>
+
+                <div class="plant-nav-item" data-plant="sarpagandha">
+                    <div class="plant-thumb">🌿</div>
+                    <div class="plant-name">Sarpagandha</div>
+                </div>
             </div>
 
             <div class="sidebar-footer">
-                <button onclick="window.location.href='index.html'" class="home-btn">
+                <button onclick="window.location.href='home.html'" class="home-btn">
                     <i class="fas fa-home"></i>
                 </button>
             </div>
@@ -121,9 +288,8 @@
 
             <!-- Plant Header -->
             <div class="plant-header">
-                <div class="plant-model-container">
-                    <model-viewer id="plantModel" src="" alt="Plant Model" auto-rotate camera-controls
-                        class="plant-model"></model-viewer>
+                <div class="plant-model-container" id="plantModelContainer">
+                    <!-- model-viewer or Sketchfab iframe will be injected here by plantScript.js -->
                 </div>
                 <div class="plant-basic-info">
                     <h1 id="plantName">Loading...</h1>
@@ -152,6 +318,9 @@
                             </a></li>
                         <li><a href="#location" class="menu-link" data-section="location">
                                 <i class="fas fa-map-marker-alt"></i> Where to Find
+                            </a></li>
+                        <li><a href="#thoughts" class="menu-link" data-section="thoughts">
+                                <i class="fas fa-comments"></i> Share a Thought
                             </a></li>
                     </ul>
                 </div>
@@ -223,13 +392,58 @@
                             <!-- Dynamic content will be loaded here -->
                         </ul>
                     </div>
+
+                    <!-- Share a Thought Section -->
+                    <div id="thoughts" class="content-section">
+                        <h2><i class="fas fa-comments"></i> Share a Thought</h2>
+                        <div class="thoughts-container">
+                            <div class="thought-input-area">
+                                <textarea id="thoughtInput" placeholder="Share your thoughts about this plant..." rows="3"></textarea>
+                                <button id="postThoughtBtn" class="btn-post-thought">
+                                    <i class="fas fa-paper-plane"></i> Post Thought
+                                </button>
+                                <div id="thoughtError" style="color: #e74c3c; margin-top: 10px; display: none;"></div>
+                            </div>
+                            <div class="thoughts-list" id="thoughtsList">
+                                <!-- Thoughts will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
         </div> <!-- Close detail-container -->
     </div> <!-- Close page-layout -->
 
+    <!-- User Authentication Modal -->
+    <div id="authModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="closeAuthModal" class="close">&times;</span>
+            <h2>Login / Register</h2>
+            <input type="email" id="authEmail" placeholder="Email" required><br>
+            <input type="password" id="authPassword" placeholder="Password" required><br>
+            <button id="loginBtn">Login</button>
+            <button id="registerBtn">Register</button>
+            <div id="authError" style="color:red;"></div>
+        </div>
+    </div>
+
+    <!-- Comment Section -->
+    <div class="comment-section">
+        <h3>Comments</h3>
+        <div id="commentsList"></div>
+        <textarea id="commentInput" placeholder="Write a comment..."></textarea><br>
+        <button id="postCommentBtn">Post Comment</button>
+        <div id="commentError" style="color:red;"></div>
+    </div>
+
+    <!-- Firebase v9 Compat SDK (works without module issues) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
     <script src="plantScript.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.js"></script>
 </body>
 
 </html>
